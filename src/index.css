@@ -188,4 +188,18 @@
 .reduce-motion .animate-spin-slow, .reduce-motion .animate-spin-slower, .reduce-motion .animate-scan,
 .reduce-motion .text-gradient, .reduce-motion .text-gradient-lima { animation-play-state: paused !important; }
 
+/* Navegadores que forçam modo escuro (ex.: Samsung Internet) invertem as cores do texto,
+   mas não o degradê recortado no texto — ele some. Com o aparelho em modo escuro,
+   o destaque vira cor sólida, que o navegador consegue ajustar e continua legível. */
+:root { color-scheme: only light; }
+@media (prefers-color-scheme: dark) {
+  .text-gradient { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #2F7A1F; -webkit-text-fill-color: #2F7A1F; animation: none; }
+  .text-gradient-lima { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #B2E32A; -webkit-text-fill-color: #B2E32A; animation: none; }
+}
+/* sem suporte a texto recortado: cor sólida */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient { background: none; color: #2F7A1F; }
+  .text-gradient-lima { background: none; color: #B2E32A; }
+}
+
 @keyframes bar-grow { from { transform: scaleY(.05); } to { transform: scaleY(1); } }
