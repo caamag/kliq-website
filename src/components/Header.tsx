@@ -37,7 +37,7 @@ export function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ${hidden ? '-translate-y-full' : ''}`}>
       <div className="hero-anim container-k pt-3 sm:pt-4" style={{ ['--d' as string]: '.1s' }}>
         <nav
-          className={`flex h-16 items-center justify-between rounded-full pl-5 pr-2 transition-all duration-500 ${scrolled || open ? 'glass' : 'border border-transparent'}`}
+          className={`flex h-16 items-center justify-between rounded-full pl-5 pr-2 transition-all duration-500 ${open ? 'border border-borda bg-white shadow-soft' : scrolled ? 'glass' : 'border border-transparent'}`}
           aria-label="Principal"
         >
           <Link to="/" aria-label="Kliq, página inicial" className="group">
@@ -73,19 +73,19 @@ export function Header() {
               className="grid h-12 w-12 place-items-center rounded-full bg-noite text-white lg:hidden"
             >
               <span className="relative block h-3.5 w-5">
-                <span className={`absolute left-0 top-0 h-0.5 w-5 rounded bg-current transition-all duration-300 ${open ? 'top-1.5 rotate-45' : ''}`} />
-                <span className={`absolute left-0 top-1.5 h-0.5 w-5 rounded bg-current transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
-                <span className={`absolute left-0 top-3 h-0.5 w-5 rounded bg-current transition-all duration-300 ${open ? 'top-1.5 -rotate-45' : ''}`} />
+                <span className={`absolute left-0 top-[6px] h-0.5 w-5 rounded bg-current transition-transform duration-300 ${open ? 'rotate-45' : '-translate-y-[6px]'}`} />
+                <span className={`absolute left-0 top-[6px] h-0.5 w-5 rounded bg-current transition-all duration-300 ${open ? 'scale-x-0 opacity-0' : ''}`} />
+                <span className={`absolute left-0 top-[6px] h-0.5 w-5 rounded bg-current transition-transform duration-300 ${open ? '-rotate-45' : 'translate-y-[6px]'}`} />
               </span>
             </button>
           </div>
         </nav>
 
-        <div className={`glass mt-2 overflow-hidden rounded-3xl transition-all duration-500 lg:hidden ${open ? 'max-h-[520px] opacity-100' : 'pointer-events-none max-h-0 opacity-0'}`}>
+        <div className={`mt-2 overflow-hidden rounded-3xl border border-borda bg-white shadow-soft transition-all duration-500 lg:hidden ${open ? 'max-h-[520px] opacity-100' : 'pointer-events-none max-h-0 opacity-0'}`}>
           <div className="flex flex-col p-3">
             {links.map((l, i) => (
               <Link key={l.to} to={l.to} onClick={() => setOpen(false)}
-                className={`flex items-center justify-between rounded-2xl px-4 py-4 font-display text-xl font-semibold transition-all duration-500 hover:bg-white/70 ${open ? 'translate-x-0 opacity-100' : '-translate-x-4 opacity-0'}`}
+                className={`flex items-center justify-between rounded-2xl px-4 py-4 font-display text-xl font-semibold transition-all duration-500 hover:bg-nevoa ${open ? 'translate-x-0 opacity-100' : '-translate-x-4 opacity-0'}`}
                 style={{ transitionDelay: open ? `${0.05 * i + 0.1}s` : '0s' }}>
                 {l.label}<Arrow className="h-5 w-5 text-folha-simbolo" />
               </Link>

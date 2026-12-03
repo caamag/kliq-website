@@ -48,7 +48,7 @@ export default function Products() {
 
       {/* kliq manager */}
       <section className="container-k pb-12">
-        <Reveal variant="rotate" className="relative overflow-hidden rounded-5xl bg-noite p-8 text-white sm:p-14">
+        <Reveal variant="scale" className="relative overflow-hidden rounded-5xl bg-noite p-8 text-white sm:p-14">
           <div className="absolute inset-0 bg-grid-dark" />
           <div className="absolute -right-24 -top-24 h-[480px] w-[480px] animate-blob rounded-full bg-floresta/60 blur-[120px]" />
           <div className="absolute -bottom-40 left-0 h-[380px] w-[380px] animate-blob rounded-full bg-lima/15 blur-[110px] [animation-delay:-6s]" />

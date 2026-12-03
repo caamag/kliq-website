@@ -33,7 +33,7 @@ export function PhoneMock({ className = '' }: { className?: string }) {
 export function ProductTeaser() {
   return (
     <section className="container-k py-12">
-      <Reveal variant="rotate" className="relative overflow-hidden rounded-5xl bg-gradient-to-br from-white via-white/70 to-lima/30 p-8 shadow-soft sm:p-14">
+      <Reveal variant="scale" className="relative overflow-hidden rounded-5xl bg-gradient-to-br from-white via-white/70 to-lima/30 p-8 shadow-soft sm:p-14">
         <div className="absolute inset-0 bg-grid opacity-60" />
         <div className="absolute -right-20 -top-20 h-[420px] w-[420px] animate-blob rounded-full bg-folha/40 blur-[100px]" />
         <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">

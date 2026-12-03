@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { playClick, primeAudio } from '../lib/clickSound'
 
 const pieces = [
   { c: '#B2E32A', a: [18, 18], b: [50, 18], cls: 'ix-p1' },
@@ -17,17 +16,10 @@ export function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () =
 
   useEffect(() => {
     const total = 2700
-    // o navegador só libera áudio depois de uma interação; tentamos já e também no 1º toque/tecla
-    primeAudio()
-    const unlock = () => primeAudio()
-    addEventListener('pointerdown', unlock, { once: true })
-    addEventListener('keydown', unlock, { once: true })
-    const tClick = setTimeout(playClick, 1960) // momento em que o q se encaixa
     const t1 = setTimeout(() => { setOut(true); onReveal() }, total + 150)
     const t2 = setTimeout(onDone, total + 1250)
     return () => {
-      clearTimeout(tClick); clearTimeout(t1); clearTimeout(t2)
-      removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock)
+      clearTimeout(t1); clearTimeout(t2)
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
