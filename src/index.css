@@ -5,7 +5,7 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body { @apply bg-nevoa text-noite font-sans antialiased; overflow-x: clip; }
-  body.intro-lock { overflow: hidden; }
+  html.intro-lock, html.intro-lock body { overflow: hidden !important; height: 100%; overscroll-behavior: none; touch-action: none; }
   h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.03em; }
   ::selection { background: #B2E32A; color: #031C04; }
   :focus-visible { outline: 2px solid #4E9A3A; outline-offset: 3px; border-radius: 8px; }

@@ -10,11 +10,29 @@ import Products from './pages/Products'
 
 export default function App() {
   const [intro, setIntro] = useState(true)
+  const [locked, setLocked] = useState(true)
   const { pathname, hash } = useLocation()
 
+  // trava a rolagem enquanto a intro roda (html é quem rola, por causa do overflow-x: clip)
   useEffect(() => {
-    document.body.classList.toggle('intro-lock', intro)
-  }, [intro])
+    if (!locked) return
+    const root = document.documentElement
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    window.scrollTo(0, 0)
+    root.classList.add('intro-lock')
+    const block = (e: Event) => e.preventDefault()
+    const keys = (e: KeyboardEvent) => { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault() }
+    addEventListener('wheel', block, { passive: false })
+    addEventListener('touchmove', block, { passive: false })
+    addEventListener('keydown', keys)
+    return () => {
+      root.classList.remove('intro-lock')
+      removeEventListener('wheel', block)
+      removeEventListener('touchmove', block)
+      removeEventListener('keydown', keys)
+      window.scrollTo(0, 0)
+    }
+  }, [locked])
 
   // rola para o topo (ou para a âncora) ao trocar de página
   useEffect(() => {
@@ -29,7 +47,7 @@ export default function App() {
     <>
       {intro && (
         <Intro
-          onReveal={() => document.body.classList.add('site-ready')}
+          onReveal={() => { setLocked(false); document.body.classList.add('site-ready') }}
           onDone={() => setIntro(false)}
         />
       )}
