@@ -18,7 +18,7 @@ export function Footer() {
           </Reveal>
           {[
             { t: 'Empresa', l: [['Serviços', '/#servicos'], ['IA no processo', '/#ia'], ['Como trabalhamos', '/#processo'], ['Dúvidas', '/#faq']] },
-            { t: 'Produtos', l: [['kliq manager · em breve', '/produtos'], ['Todos os produtos', '/produtos']] },
+            { t: 'Produtos', l: [['kliq manager · em construção', '/produtos/kliq-manager'], ['Todos os produtos', '/produtos']] },
             { t: 'Contato', l: [['WhatsApp', waLink()], [CTA_LABEL, waLink()]] },
           ].map((c, i) => (
             <Reveal key={c.t} delay={0.1 * (i + 1)}>

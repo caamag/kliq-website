@@ -62,7 +62,7 @@ export function ProductTeaser() {
             <Reveal delay={0.1}><img src="/logos/kliq-manager-sem-fundo-colorido.svg" alt="kliq manager" className="mt-6 h-12 w-auto sm:h-14" /></Reveal>
             <SplitWords as="h3" className="mt-6 text-[clamp(28px,3.6vw,46px)] font-bold leading-[1.05] tracking-[-.035em]" parts={['A sua agenda', { text: 'sempre cheia.', className: 'text-gradient' }]} />
             <Reveal delay={0.25}><p className="mt-5 max-w-lg leading-relaxed text-ardosia">Nosso primeiro produto: agendamento online para barbearias, clínicas de estética e salões. O cliente marca sozinho pelo link ou QR code; você cuida da agenda, da equipe, do estoque e dos resultados num só lugar.</p></Reveal>
-            <Reveal delay={0.35}><Link to="/produtos" className="btn btn-primary mt-8 !py-3 !pl-6 !pr-2.5">Conhecer o kliq manager<span className="arrow h-9 w-9 bg-lima text-noite"><Arrow className="h-4 w-4" /></span></Link></Reveal>
+            <Reveal delay={0.35}><Link to="/produtos/kliq-manager" className="btn btn-primary mt-8 !py-3 !pl-6 !pr-2.5">Conhecer o kliq manager<span className="arrow h-9 w-9 bg-lima text-noite"><Arrow className="h-4 w-4" /></span></Link></Reveal>
           </div>
           <div className="relative flex justify-center">
             <div className="absolute top-1/2 h-72 w-72 -translate-y-1/2 animate-spin-slow rounded-full border-2 border-dashed border-folha-simbolo/30" />

@@ -7,6 +7,7 @@ import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { ScrollProgress } from './components/ScrollProgress'
 import Home from './pages/Home'
 import Products from './pages/Products'
+import KliqManager from './pages/KliqManager'
 
 export default function App() {
   const [intro, setIntro] = useState(true)
@@ -56,6 +57,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/produtos" element={<Products />} />
+        <Route path="/produtos/kliq-manager" element={<KliqManager />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />

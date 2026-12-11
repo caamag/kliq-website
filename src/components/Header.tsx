@@ -50,12 +50,12 @@ export function Header() {
                 <NavLink
                   to={l.to}
                   className={() => {
-                    const active = l.to === '/produtos' && pathname === '/produtos'
+                    const active = l.to === '/produtos' && pathname.startsWith('/produtos')
                     return `group relative rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors ${active ? 'text-noite' : 'text-ardosia hover:text-noite'}`
                   }}
                 >
                   {l.label}
-                  <span className={`absolute bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-folha transition-all duration-300 ${l.to === '/produtos' && pathname === '/produtos' ? 'scale-100' : 'scale-0 group-hover:scale-100'}`} />
+                  <span className={`absolute bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-folha transition-all duration-300 ${l.to === '/produtos' && pathname.startsWith('/produtos') ? 'scale-100' : 'scale-0 group-hover:scale-100'}`} />
                 </NavLink>
               </li>
             ))}
