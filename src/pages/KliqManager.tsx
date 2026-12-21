@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ScreensGallery } from '../sections/ManagerGallery'
+import { ManagerVideo } from '../sections/ManagerVideo'
 import { Particles } from '../components/Particles'
 import { Reveal } from '../components/Reveal'
 import { SplitWords } from '../components/SplitWords'
@@ -195,6 +196,9 @@ export default function KliqManager() {
           </p>
         </div>
       </section>
+
+      {/* vídeo comercial */}
+      <ManagerVideo />
 
       {/* o que é */}
       <section className="container-k pb-16">
