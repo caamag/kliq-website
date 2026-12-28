@@ -1,11 +1,12 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Particles } from '../components/Particles'
 import { Reveal } from '../components/Reveal'
 import { SplitWords } from '../components/SplitWords'
-import { Logo } from '../components/Brand'
+import { Logo, SenseLogo } from '../components/Brand'
 import { Arrow, ArrowUpRight, Sparkles } from '../components/Icons'
 import { PhoneMock } from '../sections/ProductTeaser'
+import { SurveyPhone } from '../sections/SenseMocks'
 import { ContactCTA } from '../sections/ContactCTA'
 import { useSiteReady } from '../hooks/useSiteReady'
 import { tiltLeave, tiltMove } from '../hooks/usePointer'
@@ -32,6 +33,51 @@ function ManagerThumb() {
   return <div className="absolute left-1/2 top-8 origin-top -translate-x-1/2 scale-[.8] transition-transform duration-700 group-hover:-translate-y-3"><PhoneMock /></div>
 }
 
+type Product = { to: string; name: string; logo: ReactNode; thumb: ReactNode; text: string; tags: string[] }
+
+const products: Product[] = [
+  {
+    to: '/produtos/kliq-manager', name: 'kliq manager', thumb: <ManagerThumb />,
+    logo: <img src="/logos/kliq-manager-sem-fundo-para-fundos-escuros.svg" alt="kliq manager" className="h-10 w-auto self-start" />,
+    text: 'Agendamento online para barbearias, clínicas de estética e salões. O cliente marca sozinho pelo link ou QR code; você cuida da agenda, da equipe, do estoque e dos resultados.',
+    tags: ['Agendamento online', 'Equipe e escalas', 'Estoque', 'Resultados', 'PWA'],
+  },
+  {
+    to: '/produtos/kliq-sense', name: 'kliq sense',
+    thumb: <div className="absolute left-1/2 top-8 origin-top -translate-x-1/2 scale-[.8] transition-transform duration-700 group-hover:-translate-y-3"><SurveyPhone /></div>,
+    logo: <SenseLogo tone="dark" className="h-10 w-auto self-start" />,
+    text: 'Pesquisas de satisfação NPS e CSAT para empresas. Você monta o formulário, envia aos seus clientes por link ou QR code e acompanha a nota, os comentários e a evolução.',
+    tags: ['NPS', 'CSAT', 'Link e QR code', 'Relatórios', 'PT · EN · ES'],
+  },
+]
+
+function ProductCard({ to, name, logo, thumb, text, tags }: Product) {
+  return (
+    <Link to={to} aria-label={`Conhecer o ${name}`} onPointerMove={(e) => tiltMove(e, 4)} onPointerLeave={tiltLeave}
+      className="tilt spot group flex h-full flex-col overflow-hidden rounded-4xl bg-noite text-white shadow-soft">
+      <div className="relative h-72 overflow-hidden bg-gradient-to-br from-lima/40 via-folha/30 to-folha-simbolo/40 sm:h-80">
+        <div className="absolute inset-0 bg-dots opacity-30" />
+        {thumb}
+        <span className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full bg-noite px-3 py-1.5 text-xs font-semibold text-lima">
+          <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping2 rounded-full bg-lima" /><span className="relative h-2 w-2 rounded-full bg-lima" /></span>Em construção
+        </span>
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-noite to-transparent" />
+      </div>
+      <div className="flex flex-1 flex-col p-7 sm:p-9">
+        {logo}
+        <p className="mt-5 text-[17px] leading-relaxed text-salvia-clara">{text}</p>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {tags.map((t) => <span key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">{t}</span>)}
+        </div>
+        <span className="mt-auto flex items-center justify-between pt-8 font-display font-semibold">
+          Conhecer o {name}
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-lima text-noite transition-transform duration-500 group-hover:rotate-[-45deg]"><Arrow className="h-5 w-5" /></span>
+        </span>
+      </div>
+    </Link>
+  )
+}
+
 export default function Products() {
   const ready = useSiteReady()
   const [filter, setFilter] = useState<(typeof filters)[number]>('Todos')
@@ -41,7 +87,7 @@ export default function Products() {
     return () => { document.title = prev }
   }, [])
 
-  const showManager = filter !== 'Em breve'
+  const showProducts = filter !== 'Em breve'
   const showNext = filter !== 'Em construção'
 
   return (
@@ -73,39 +119,13 @@ export default function Products() {
 
       {/* catálogo */}
       <section className="container-k pb-20">
-        <div className="grid gap-6 md:grid-cols-2">
-          {showManager && (
-            <Reveal key={'m' + filter} variant="up" className="md:col-span-2 xl:col-span-1">
-              <Link to="/produtos/kliq-manager" aria-label="Conhecer o kliq manager"
-                onPointerMove={(e) => tiltMove(e, 4)} onPointerLeave={tiltLeave}
-                className="tilt spot group flex h-full flex-col overflow-hidden rounded-4xl bg-noite text-white shadow-soft">
-                <div className="relative h-72 overflow-hidden bg-gradient-to-br from-lima/40 via-folha/30 to-folha-simbolo/40 sm:h-80">
-                  <div className="absolute inset-0 bg-dots opacity-30" />
-                  <ManagerThumb />
-                  <span className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full bg-noite px-3 py-1.5 text-xs font-semibold text-lima">
-                    <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping2 rounded-full bg-lima" /><span className="relative h-2 w-2 rounded-full bg-lima" /></span>Em construção
-                  </span>
-                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-noite to-transparent" />
-                </div>
-                <div className="flex flex-1 flex-col p-7 sm:p-9">
-                  <img src="/logos/kliq-manager-sem-fundo-para-fundos-escuros.svg" alt="kliq manager" className="h-10 w-auto self-start" />
-                  <p className="mt-5 text-[17px] leading-relaxed text-salvia-clara">Agendamento online para barbearias, clínicas de estética e salões. O cliente marca sozinho pelo link ou QR code; você cuida da agenda, da equipe, do estoque e dos resultados.</p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {['Agendamento online', 'Equipe e escalas', 'Estoque', 'Resultados', 'PWA'].map((t) => (
-                      <span key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">{t}</span>
-                    ))}
-                  </div>
-                  <span className="mt-auto flex items-center justify-between pt-8 font-display font-semibold">
-                    Conhecer o kliq manager
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-lima text-noite transition-transform duration-500 group-hover:rotate-[-45deg]"><Arrow className="h-5 w-5" /></span>
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          )}
+        <div className={`grid gap-6 md:grid-cols-2 ${filter === 'Todos' ? 'xl:grid-cols-3' : ''}`}>
+          {showProducts && products.map((prod, i) => (
+            <Reveal key={prod.to + filter} variant="up" delay={i * 0.1}><ProductCard {...prod} /></Reveal>
+          ))}
 
           {showNext && (
-            <Reveal key={'n' + filter} variant="up" delay={0.1}>
+            <Reveal key={'n' + filter} variant="up" delay={0.2} className={filter === 'Todos' ? 'md:col-span-2 xl:col-span-1' : ''}>
               <div onPointerMove={(e) => tiltMove(e, 4)} onPointerLeave={tiltLeave}
                 className="tilt spot flex h-full min-h-[420px] flex-col justify-between gap-8 rounded-4xl border-2 border-dashed border-salvia/40 bg-white/40 p-8 sm:p-10">
                 <div>

@@ -10,7 +10,7 @@ export const MANAGER_URL = 'https://kliq-manager.vercel.app/'
 export function PhoneMock({ className = '' }: { className?: string }) {
   const slots = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00']
   return (
-    <div className={`relative w-[260px] rounded-[44px] bg-noite p-2.5 shadow-[0_50px_100px_-30px_rgba(3,28,4,.6)] ${className}`}>
+    <div className={`relative w-[260px] rounded-[44px] bg-noite p-2.5 text-left text-noite shadow-[0_50px_100px_-30px_rgba(3,28,4,.6)] ${className}`}>
       <div className="absolute left-1/2 top-4 z-10 h-6 w-24 -translate-x-1/2 rounded-full bg-noite" />
       <div className="relative h-[520px] overflow-hidden rounded-[36px] bg-gradient-to-b from-white to-nevoa px-4 pt-12">
         <div className="flex items-center justify-between">

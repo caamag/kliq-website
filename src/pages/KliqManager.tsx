@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ScreensGallery } from '../sections/ManagerGallery'
 import { ManagerVideo } from '../sections/ManagerVideo'
@@ -6,11 +6,12 @@ import { Particles } from '../components/Particles'
 import { Reveal } from '../components/Reveal'
 import { SplitWords } from '../components/SplitWords'
 import { SectionHead } from '../components/SectionHead'
+import { FeatureTabs, Steps, type FeatureTab } from '../components/ProductBlocks'
 import { ArrowUpRight, Calendar, Chart, Check, Lock, Phone, Users } from '../components/Icons'
 import { MANAGER_URL, PhoneMock } from '../sections/ProductTeaser'
 import { ContactCTA } from '../sections/ContactCTA'
 import { useSiteReady } from '../hooks/useSiteReady'
-import { spotlight, tiltLeave, tiltMove } from '../hooks/usePointer'
+import { tiltLeave, tiltMove } from '../hooks/usePointer'
 
 const d = (s: number) => ({ ['--d' as string]: `${s}s` }) as CSSProperties
 
@@ -102,63 +103,12 @@ function ResultsMock() {
   )
 }
 
-const tabs: { id: string; label: string; title: string; text: string; points: string[]; mock: ReactNode }[] = [
+const tabs: FeatureTab[] = [
   { id: 'agenda', label: 'Agenda', title: 'A agenda do dia, organizada', text: 'Veja quem vem, com quem e a receita prevista do dia. Crie agendamentos pelo painel e cancele com um toque: o horário volta a ficar livre na hora.', points: ['Agendamentos e cancelados do dia', 'Receita prevista', 'Profissionais na escala'], mock: <AgendaMock /> },
   { id: 'link', label: 'Link e QR code', title: 'Seu cliente agenda sozinho', text: 'Cada estabelecimento tem a sua página de agendamento. Compartilhe o link pelo WhatsApp ou imprima o QR code para o balcão.', points: ['Página própria do seu negócio', 'QR code pronto para imprimir', 'Envio direto pelo WhatsApp'], mock: <QrMock /> },
   { id: 'estoque', label: 'Estoque e vendas', title: 'Produtos sob controle', text: 'Cadastre os produtos que você vende, registre cada venda e reponha o estoque. O painel avisa quando algum item está acabando.', points: ['Vendas e faturamento do mês', 'Valor em estoque', 'Aviso de estoque baixo'], mock: <StockMock /> },
   { id: 'resultados', label: 'Resultados', title: 'Como o seu negócio está indo', text: 'Gráficos de serviços e produtos com faturamento total, ticket médio, clientes atendidos e cancelamentos, de 1 a 6 meses.', points: ['Faturamento e ticket médio', 'Atendimentos e cancelamentos', 'Período de 1 a 6 meses'], mock: <ResultsMock /> },
 ]
-
-function FeatureTabs() {
-  const [active, setActive] = useState(0)
-  const tab = tabs[active]
-  return (
-    <Reveal variant="scale" className="glass mt-12 overflow-hidden rounded-4xl p-3 sm:p-4">
-      <div className="flex gap-1 overflow-x-auto rounded-3xl bg-white/60 p-1.5 [scrollbar-width:none]">
-        {tabs.map((t, i) => (
-          <button key={t.id} onClick={() => setActive(i)} aria-pressed={active === i}
-            className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${active === i ? 'bg-noite text-lima shadow-soft' : 'text-ardosia hover:bg-white hover:text-noite'}`}>
-            {t.label}
-          </button>
-        ))}
-      </div>
-      <div key={tab.id} className="grid items-center gap-8 p-4 sm:p-8 lg:grid-cols-[1fr_1.05fr]">
-        <div>
-          <h3 className="mgr-rise text-[clamp(24px,3vw,34px)] font-bold leading-tight tracking-[-.03em]">{tab.title}</h3>
-          <p className="mgr-rise mt-4 leading-relaxed text-ardosia" style={{ animationDelay: '.06s' }}>{tab.text}</p>
-          <ul className="mt-6 space-y-3">
-            {tab.points.map((p, i) => (
-              <li key={p} className="mgr-rise flex items-center gap-3 font-medium" style={{ animationDelay: `${.12 + i * .07}s` }}>
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-lima text-noite"><Check className="h-3.5 w-3.5" /></span>{p}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="mgr-rise relative rounded-3xl bg-gradient-to-br from-lima/25 via-nevoa to-folha/15 p-5 sm:p-7" style={{ animationDelay: '.1s' }}>
-          <div className="absolute inset-0 rounded-3xl bg-dots opacity-30" />
-          <div className="relative">{tab.mock}</div>
-        </div>
-      </div>
-    </Reveal>
-  )
-}
-
-function Steps({ title, tag, steps, dark = false }: { title: string; tag: string; steps: { t: string; d: string }[]; dark?: boolean }) {
-  return (
-    <div onPointerMove={spotlight} className={`spot h-full rounded-4xl p-7 sm:p-9 ${dark ? 'bg-noite text-white' : 'glass'}`}>
-      <span className={`text-xs font-semibold uppercase tracking-[.18em] ${dark ? 'text-lima' : 'text-folha-simbolo'}`}>{tag}</span>
-      <h3 className="mt-2 text-2xl font-bold tracking-[-.03em]">{title}</h3>
-      <ol className="mt-7 space-y-5">
-        {steps.map((s, i) => (
-          <Reveal as="li" key={s.t} variant="left" delay={0.1 + i * 0.1} className="flex gap-4">
-            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-display text-sm font-bold ${dark ? 'bg-lima text-noite' : 'bg-noite text-lima'}`}>{i + 1}</span>
-            <span><b className="block font-display">{s.t}</b><span className={`text-[15px] ${dark ? 'text-salvia-clara' : 'text-ardosia'}`}>{s.d}</span></span>
-          </Reveal>
-        ))}
-      </ol>
-    </div>
-  )
-}
 
 export default function KliqManager() {
   const ready = useSiteReady()
@@ -170,8 +120,6 @@ export default function KliqManager() {
 
   return (
     <main>
-      <style>{`.mgr-rise{animation:fade-up .7s cubic-bezier(.16,1,.3,1) both}.mgr-bar{transform-origin:bottom;animation:bar-grow 1s cubic-bezier(.16,1,.3,1) both}`}</style>
-
       {/* hero */}
       <section className="relative isolate overflow-hidden pb-16 pt-36 sm:pt-44">
         <div className="absolute inset-0 -z-10">
@@ -286,7 +234,7 @@ export default function KliqManager() {
       {/* por dentro do painel */}
       <section className="container-k py-10 sm:py-16">
         <SectionHead center eyebrow="Por dentro do painel" title="Tudo o que o seu negócio" highlight="precisa no dia a dia." />
-        <FeatureTabs />
+        <FeatureTabs tabs={tabs} />
       </section>
 
       {/* regras e qualidade */}

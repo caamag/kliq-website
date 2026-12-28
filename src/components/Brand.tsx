@@ -54,3 +54,13 @@ export function Logo({ tone = 'light', className = '' }: { tone?: Tone; classNam
     </svg>
   )
 }
+
+/** Logo do kliq sense: o logo da marca com o sufixo "sense" em Sora Light. */
+export function SenseLogo({ tone = 'light', className = '' }: { tone?: Tone; className?: string }) {
+  return (
+    <svg viewBox="0 0 540 128" className={className} role="img" aria-label="kliq sense">
+      <svg width="314" height="128" viewBox="0 0 314 128"><Logo tone={tone} /></svg>
+      <text x="346" y="97" fontFamily="Sora, system-ui, sans-serif" fontWeight={300} fontSize={62} letterSpacing={1} fill={tone === 'dark' ? '#8FA5A5' : '#6B8383'}>sense</text>
+    </svg>
+  )
+}

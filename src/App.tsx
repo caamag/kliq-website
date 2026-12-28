@@ -8,6 +8,7 @@ import { ScrollProgress } from './components/ScrollProgress'
 import Home from './pages/Home'
 import Products from './pages/Products'
 import KliqManager from './pages/KliqManager'
+import KliqSense from './pages/KliqSense'
 
 export default function App() {
   const [intro, setIntro] = useState(true)
@@ -58,6 +59,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/produtos" element={<Products />} />
         <Route path="/produtos/kliq-manager" element={<KliqManager />} />
+        <Route path="/produtos/kliq-sense" element={<KliqSense />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
