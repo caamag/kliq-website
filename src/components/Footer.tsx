@@ -41,7 +41,13 @@ export function Footer() {
         </Reveal>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13.5px] text-salvia-clara">
-          <span>© {new Date().getFullYear()} Kliq. Todos os direitos reservados.</span>
+          <div className="space-y-1.5">
+            <p>
+              A Kliq é propriedade da{' '}
+              <a href="https://redlotus.com.br/pt/" target="_blank" rel="noopener" className="font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-lima hover:decoration-lima">Red Lotus Tecnologia</a>.
+            </p>
+            <p>© {new Date().getFullYear()} Red Lotus Tecnologia. Todos os direitos reservados.</p>
+          </div>
           <span className="font-display font-semibold text-lima">Força de vontade, tudo junto.</span>
         </div>
       </div>
